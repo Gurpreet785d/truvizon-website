@@ -8,7 +8,8 @@ import { CtaSection } from "@/components/sections/CtaSection";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  // Static export needs at least one path; "coming-soon" renders the 404 page until real projects exist.
+  return projects.length ? projects.map((p) => ({ slug: p.slug })) : [{ slug: "coming-soon" }];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

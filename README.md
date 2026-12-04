@@ -12,14 +12,20 @@ cp .env.example .env.local   # then fill in the values
 npm run dev                  # http://localhost:3000
 ```
 
-For production:
+## Deploy (Hostinger, static)
+
+The site is a static export (`output: "export"` in `next.config.ts`), so it runs on any Hostinger plan without Node.js.
 
 ```bash
-npm run build
-npm start
+npm run build                       # writes the site to out/
+cd out && zip -r ../site.zip . && cd ..
 ```
 
-It deploys to Vercel as-is: import the folder and add the environment variables.
+Upload `site.zip` in hPanel → Files → File Manager → `public_html`, then extract it. Each upload replaces the current site.
+
+- `public/.htaccess`: forces HTTPS, adds trailing slashes, serves the 404 page, and sets caching and security headers.
+- `public/api/contact.php`: the enquiry form endpoint.
+- Live (temporary domain): https://correct-darkgoldenrod-mallard-35.hostingersite.com
 
 ## Pages
 
@@ -59,7 +65,7 @@ See `.env.example`.
 
 - `NEXT_PUBLIC_SITE_URL`: canonical domain.
 - `NEXT_PUBLIC_GA_ID` / `NEXT_PUBLIC_GTM_ID`: Google Analytics 4 / Tag Manager (optional; nothing loads if empty).
-- `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`: enquiry emails via [Resend](https://resend.com). Without them, enquiries are only logged on the server.
+- These are baked in at build time, so rebuild after you change them.
 
 ## Tracking events
 
@@ -71,7 +77,12 @@ All events are pushed to `dataLayer` and sent to `gtag` when present:
 
 ## Contact form
 
-- Validation: Zod (`src/lib/contact-schema.ts`). The same schema runs in the browser and on the server.
+- Validation: Zod in the browser (`src/lib/contact-schema.ts`), with the same rules repeated in `public/api/contact.php`.
+- Email delivery: create `truvizon-config.php` one level above `public_html`, outside the public folder:
+  ```php
+  <?php return ['to' => 'you@yourdomain.com', 'from' => 'website@yourdomain.com'];
+  ```
+  Until that file exists, enquiries are appended to `truvizon-enquiries.log` in the same private folder.
 - Spam protection: hidden honeypot field, minimum fill time, per-IP rate limit.
 - States: inline field errors, loading spinner, server error with a WhatsApp fallback, then a redirect to `/thank-you`.
 

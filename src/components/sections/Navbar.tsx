@@ -39,7 +39,7 @@ export function Navbar() {
   }, [open]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-  const light = !scrolled && pathname !== "/contact"; // transparent only over a full-width purple hero
+  const light = !scrolled && !pathname.startsWith("/contact"); // transparent only over a full-width purple hero
 
   const openMega = () => {
     window.clearTimeout(closeTimer.current);
