@@ -5,10 +5,10 @@ export const site = {
     "Truvizon is an independent creative and digital growth agency in Tricity, India. We bring strategy, creativity and technology together to help ambitious businesses grow.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.truvizon.com").replace(/\/$/, ""),
   location: "Tricity (Chandigarh · Mohali · Panchkula), India",
-  // TODO: replace with Truvizon's real details before launch
-  email: "[EMAIL ADDRESS]",
-  phone: "[PHONE NUMBER]",
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
+  address: "Office 713, Block D, CCC, VIP Road, Zirakpur, Punjab",
+  email: "gurpreet@truvizon.com",
+  phone: "+91 79733 56219",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "917973356219",
   social: [
     { label: "Instagram", href: "https://www.instagram.com/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/" },

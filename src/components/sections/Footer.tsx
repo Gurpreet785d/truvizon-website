@@ -38,7 +38,7 @@ export function Footer() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-deep">Contact</p>
             <ul className="mt-5 space-y-3 text-[15px] text-ink">
-              <li>{site.location}</li>
+              <li className="max-w-[240px] leading-6">{site.address}</li>
               <li><a className="hover:text-brand" href={`mailto:${site.email}`}>{site.email}</a></li>
               <li><a className="hover:text-brand" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></li>
               <li><a className="font-semibold text-brand hover:text-brand-deep" href={whatsappHref()} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></li>

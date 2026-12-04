@@ -25,7 +25,7 @@ Upload `site.zip` in hPanel → Files → File Manager → `public_html`, then e
 
 - `public/.htaccess`: forces HTTPS, adds trailing slashes, serves the 404 page, and sets caching and security headers.
 - `public/api/contact.php`: the enquiry form endpoint.
-- Live (temporary domain): https://correct-darkgoldenrod-mallard-35.hostingersite.com
+- Live: https://truvizon.com (Hostinger site `truvizon.com`)
 
 ## Pages
 

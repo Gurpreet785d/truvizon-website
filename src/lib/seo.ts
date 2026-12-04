@@ -21,6 +21,8 @@ export const organizationLd = {
   description: site.description,
   slogan: site.tagline,
   areaServed: "IN",
-  address: { "@type": "PostalAddress", addressLocality: "Chandigarh Tricity", addressCountry: "IN" },
+  address: { "@type": "PostalAddress", streetAddress: "Office 713, Block D, CCC, VIP Road", addressLocality: "Zirakpur", addressRegion: "Punjab", addressCountry: "IN" },
+  email: site.email,
+  telephone: site.phone.replace(/\s/g, ""),
   sameAs: site.social.map((s) => s.href),
 };

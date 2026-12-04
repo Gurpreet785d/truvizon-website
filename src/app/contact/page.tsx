@@ -11,7 +11,7 @@ export const metadata = pageMeta({
 
 export default function ContactPage() {
   const items = [
-    { Icon: MapPin, label: "Location", value: site.location },
+    { Icon: MapPin, label: "Office", value: site.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`, external: true },
     { Icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
     { Icon: Phone, label: "Phone", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
     { Icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: whatsappHref(), external: true },
