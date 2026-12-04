@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-deep: #50118a;
+  --color-brand: #6d0fa4;
+  --color-brand-violet: #7c28c5;
+  --color-brand-soft: #b56be7;
+  --color-lavender: #f3e8ff;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f8f7fa;
+  --color-ink: #171717;
+  --color-ink-muted: #66636b;
+  --color-ink-soft: #4a4650;
+  --color-line: #e8e4ec;
+  --color-success: #16794a;
+  --color-danger: #b42318;
+
+  --font-display: var(--font-manrope), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+
+  --shadow-float: 0 24px 48px -24px rgba(80, 17, 138, 0.35);
+  --shadow-button: 0 10px 24px -12px rgba(23, 23, 23, 0.45);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  @keyframes marquee {
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--color-brand); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; border-radius: 6px; }
+  .on-brand :focus-visible { outline-color: #fff; }
+  h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10; }
+  .section-y { @apply py-16 md:py-24 lg:py-[120px]; }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand;
+  }
+  .eyebrow::before { content: ""; @apply size-1.5 rounded-full bg-current; }
+  .h-section {
+    @apply font-display text-[36px] leading-[1.06] font-bold tracking-[-0.03em] text-ink sm:text-[44px] lg:text-[58px] lg:leading-[1.02] lg:tracking-[-0.035em];
+  }
+  .lead { @apply text-lg leading-7 text-ink-muted; }
+  .em-serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: var(--color-brand); }
+  .hero-gradient {
+    background:
+      radial-gradient(48% 40% at var(--glow-x, 50%) var(--glow-y, 76%), rgba(181, 107, 231, 0.85), rgba(181, 107, 231, 0) 70%),
+      linear-gradient(180deg, #50118a 0%, #6d0fa4 40%, #7c28c5 66%, #b56be7 100%);
+  }
+  .cta-gradient {
+    background:
+      radial-gradient(45% 70% at 82% 100%, rgba(181, 107, 231, 0.75), rgba(181, 107, 231, 0) 70%),
+      linear-gradient(160deg, #50118a, #6d0fa4 60%, #7c28c5);
+  }
+  .glass {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .mask-x { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .text-outline { color: transparent; -webkit-text-stroke: 2px var(--color-brand-deep); }
+  .prose-tv p { @apply mt-5 text-lg leading-8 text-ink-soft; }
+  .prose-tv h2 { @apply mt-12 text-[28px] font-bold leading-tight tracking-[-0.02em] text-ink; }
+  .prose-tv ul { @apply mt-5 space-y-3 text-lg leading-7 text-ink-soft; }
+  .prose-tv li { @apply relative pl-7; }
+  .prose-tv li::before { content: ""; @apply absolute left-0 top-[11px] size-2 rounded-full bg-brand-soft; }
+  .prose-tv blockquote { @apply my-10 border-0 font-serif text-[34px] leading-tight italic text-brand; }
+}
+
+/* Reveal-on-scroll initial state (only when JS is running and motion is allowed) */
+.js [data-reveal] { opacity: 0; transform: translateY(24px); }
+.js [data-reveal-mask] { clip-path: inset(100% 0 0 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+  .js [data-reveal-mask] { clip-path: none; }
+}
