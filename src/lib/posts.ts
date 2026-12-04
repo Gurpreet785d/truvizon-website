@@ -8,12 +8,14 @@ export type Post = {
   date: string; // ISO
   readingTime: string;
   tone: "deep" | "brand" | "soft" | "lavender" | "violet" | "neutral";
+  cover?: { src: string; alt: string };
   body: Block[];
 };
 
 export const posts: Post[] = [
   {
     slug: "good-marketing-starts-before-the-first-campaign",
+    cover: { src: "/images/blog-strategy.webp", alt: "Marketing strategy notes and books on a desk" },
     title: "Why good marketing starts before the first campaign",
     excerpt: "The most expensive marketing mistakes happen before anything is published. Here's what to get right first.",
     category: "Strategy",
@@ -35,6 +37,7 @@ export const posts: Post[] = [
   },
   {
     slug: "what-makes-a-business-stand-out-online",
+    cover: { src: "/images/blog-brand.webp", alt: "Colour swatches and brand design samples" },
     title: "What makes a business stand out online?",
     excerpt: "Standing out rarely means being the loudest. It usually means being the clearest, most consistent and most human.",
     category: "Brand",
@@ -54,6 +57,7 @@ export const posts: Post[] = [
   },
   {
     slug: "turn-social-media-attention-into-enquiries",
+    cover: { src: "/images/blog-social.webp", alt: "Instagram app icon on a pink background" },
     title: "How to turn social media attention into meaningful enquiries",
     excerpt: "Likes are nice. Enquiries pay the bills. A few practical changes help bridge the gap between the two.",
     category: "Social",

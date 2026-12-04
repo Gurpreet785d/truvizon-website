@@ -9,7 +9,7 @@ export function IndustryCard({ industry }: { industry: Industry }) {
   return (
     <Link href={`/industries/${industry.slug}`} data-reveal className="group block overflow-hidden rounded-[28px] border border-line bg-white transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-float">
       <div className="relative h-[230px] overflow-hidden">
-        <PhotoSlot label={`${industry.name} photography`} tone={photoTone[industry.tone]} className="h-full w-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.05]" />
+        <PhotoSlot label={`${industry.name} photography`} src={industry.image} sizes="(max-width: 768px) 100vw, 33vw" tone={photoTone[industry.tone]} className="h-full w-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.05]" />
         <div className="absolute inset-x-3 bottom-3 translate-y-[calc(100%+12px)] rounded-[18px] bg-white/95 p-4 text-ink shadow-float backdrop-blur transition-transform duration-500 ease-out-expo group-hover:translate-y-0 group-focus-visible:translate-y-0">
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">How we help</p>
           <p className="mt-1.5 text-[13px] leading-5 text-ink-soft">{industry.solutions.slice(0, 3).join(" · ")}</p>

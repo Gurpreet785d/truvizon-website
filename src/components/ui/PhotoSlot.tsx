@@ -2,7 +2,7 @@ import Image from "next/image";
 
 type Props = {
   label: string;
-  src?: string;
+  src?: string | { src: string; alt: string };
   alt?: string;
   className?: string;
   tone?: "light" | "brand" | "glass" | "soft" | "deep";
@@ -24,9 +24,10 @@ const tones = {
  */
 export function PhotoSlot({ label, src, alt, className = "", tone = "light", sizes = "(max-width: 768px) 100vw, 50vw", priority }: Props) {
   if (src) {
+    const s = typeof src === "string" ? { src, alt: alt ?? label } : src;
     return (
       <div className={`relative overflow-hidden ${className}`}>
-        <Image src={src} alt={alt ?? label} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image src={s.src} alt={alt ?? s.alt} fill sizes={sizes} priority={priority} className="object-cover" />
       </div>
     );
   }

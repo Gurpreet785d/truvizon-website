@@ -52,7 +52,7 @@ Everything editable lives in **`src/lib/`**:
 
 - **`site.ts`**: email, phone, social links. WhatsApp number comes from `NEXT_PUBLIC_WHATSAPP_NUMBER`.
 - **`content.ts`**:
-  - `photos`: put images in `public/images/` and set the paths. The hero needs a transparent PNG/WebP of two team members. Until then labelled placeholder slots show.
+  - `photos`, `industries[].image`, and `cover` in `posts.ts`: currently free-licence Unsplash photos (unsplash.com/license) in `public/images/`. Replace them with real Truvizon photography when you have it. Set `photos.heroTeam` to a transparent PNG/WebP of two team members to use the cut-out hero instead of the two photo arches.
   - `clientLogos`: genuine client logos. Until added, the hero strip shows Truvizon's services instead of fake brand names.
   - `projects`: real case studies. While empty, `/work` shows a "case studies coming soon" panel.
   - `testimonials`, `stats`: only verified items. These sections **hide automatically** while empty.

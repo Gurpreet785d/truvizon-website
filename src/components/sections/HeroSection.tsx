@@ -114,6 +114,15 @@ export function HeroSection() {
           <div data-depth="6" className="relative h-[260px] w-[92%] sm:h-[330px] md:w-[66%] lg:h-[370px] lg:w-[56%] xl:w-[54%]">
             {photos.heroTeam ? (
               <Image src={photos.heroTeam} alt="Two members of the Truvizon team" fill priority sizes="(max-width: 768px) 92vw, 60vw" className="object-contain object-bottom" />
+            ) : photos.heroArches ? (
+              <div className="flex h-full items-end justify-center gap-3 sm:gap-4">
+                {photos.heroArches.map((ph, i) => (
+                  <div key={ph.src} className={`relative flex-1 overflow-hidden rounded-t-[220px] border-[6px] border-b-0 border-white/25 ${i === 0 ? "h-[88%]" : "h-full"}`}>
+                    <Image src={ph.src} alt={ph.alt} fill priority sizes="(max-width: 768px) 46vw, 30vw" className="object-cover" />
+                    <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-deep/40 via-transparent to-transparent" />
+                  </div>
+                ))}
+              </div>
             ) : (
               <div role="img" aria-label="Image placeholder: Truvizon team photography" className="flex h-full items-end justify-center gap-3 sm:gap-4">
                 <div className="grid h-[88%] flex-1 place-items-center rounded-t-[220px] border-[1.5px] border-b-0 border-dashed border-white/55 bg-gradient-to-b from-white/20 to-white/5 p-6 text-center text-sm text-white">

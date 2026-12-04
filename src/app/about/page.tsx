@@ -49,7 +49,7 @@ export default function AboutPage() {
         </div>
         <div className="mt-16 grid gap-5 md:grid-cols-[1.4fr_1fr]">
           <div data-reveal-mask className="h-[380px] overflow-hidden rounded-[28px] sm:h-[480px]">
-            <PhotoSlot label="Team photo (real Truvizon team)" src={photos.teamWork} tone="brand" className="h-full w-full" />
+            <PhotoSlot label="Planning session" src={photos.teamWork} tone="brand" className="h-full w-full" />
           </div>
           <div data-reveal-mask className="h-[380px] overflow-hidden rounded-[28px] sm:h-[480px]">
             <PhotoSlot label="Studio / office photo" src={photos.office} className="h-full w-full" />

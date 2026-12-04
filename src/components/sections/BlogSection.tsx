@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { posts, formatDate, type Post } from "@/lib/posts";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -10,8 +11,14 @@ export function PostCard({ post }: { post: Post }) {
     <Link href={`/blog/${post.slug}`} data-reveal className="group block">
       <div className="overflow-hidden rounded-3xl">
         <div className={`relative grid h-[260px] place-items-end p-6 transition-transform duration-700 ease-out-expo group-hover:scale-[1.04] ${toneClass[post.tone]}`}>
-          <span aria-hidden className="absolute right-6 top-6 font-display text-[110px] font-extrabold leading-[0.8] tracking-[-0.06em] opacity-20">{post.category[0]}</span>
-          <span className="sr-only">Article cover</span>
+          {post.cover ? (
+            <Image src={post.cover.src} alt={post.cover.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+          ) : (
+            <>
+              <span aria-hidden className="absolute right-6 top-6 font-display text-[110px] font-extrabold leading-[0.8] tracking-[-0.06em] opacity-20">{post.category[0]}</span>
+              <span className="sr-only">Article cover</span>
+            </>
+          )}
         </div>
       </div>
       <div className="mt-5 flex items-center gap-3 text-[13px] font-medium text-ink-muted">

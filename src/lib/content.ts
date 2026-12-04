@@ -90,11 +90,13 @@ export type Industry = {
   solutions: string[];
   challenges: string[];
   tone: "deep" | "brand" | "soft" | "lavender" | "violet" | "neutral";
+  image?: Photo;
 };
 
 export const industries: Industry[] = [
   {
     slug: "healthcare-wellness",
+    image: { src: "/images/ind-healthcare.webp", alt: "Bright, modern clinic treatment room" },
     name: "Healthcare & Wellness",
     short: "Patient-first content, local search and campaigns that build trust.",
     intro:
@@ -105,6 +107,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "real-estate",
+    image: { src: "/images/ind-real-estate.webp", alt: "Contemporary house at dusk with lit interiors" },
     name: "Real Estate",
     short: "Project launches, lead generation and site-visit campaigns.",
     intro:
@@ -115,6 +118,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "hospitality",
+    image: { src: "/images/ind-hospitality.webp", alt: "Busy café interior with plants and seating" },
     name: "Hospitality",
     short: "Branding, reels and bookings for hotels, cafés and restaurants.",
     intro:
@@ -125,6 +129,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "architecture-interiors",
+    image: { src: "/images/ind-architecture.webp", alt: "Sunlit living room with designed furniture and wall art" },
     name: "Architecture & Interiors",
     short: "Portfolios and content that show the craft in every detail.",
     intro:
@@ -135,6 +140,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "manufacturing",
+    image: { src: "/images/ind-manufacturing.webp", alt: "Engineer working at automated production equipment" },
     name: "Manufacturing",
     short: "B2B websites, catalogues and enquiries from the right buyers.",
     intro:
@@ -145,6 +151,7 @@ export const industries: Industry[] = [
   },
   {
     slug: "professional-services",
+    image: { src: "/images/ind-professional.webp", alt: "Professional reviewing and signing documents" },
     name: "Professional Services",
     short: "Positioning and visibility for firms people need to trust.",
     intro:
@@ -204,11 +211,25 @@ export const differentiators = [
  * Photography. Put files in /public/images and set the paths here.
  * Use real Truvizon team photos where possible; never present stock models as staff.
  */
+export type Photo = { src: string; alt: string };
+
 export const photos: {
-  heroTeam?: string; // transparent PNG/WebP of two team members, ~1600px wide
-  aboutMain?: string;
-  aboutDetail?: string;
-  teamWork?: string;
-  shoot?: string;
-  office?: string;
-} = {};
+  heroTeam?: string; // transparent PNG/WebP of two team members, ~1600px wide (replaces heroArches)
+  heroArches?: [Photo, Photo];
+  aboutMain?: Photo;
+  aboutDetail?: Photo;
+  teamWork?: Photo;
+  shoot?: Photo;
+  office?: Photo;
+} = {
+  // Free-licence photos from Unsplash (unsplash.com/license). Swap for real Truvizon photography when available.
+  heroArches: [
+    { src: "/images/hero-video.webp", alt: "Videographer filming with a cinema camera under coloured light" },
+    { src: "/images/hero-design.webp", alt: "Tablet showing creative design apps beside a sketchbook" },
+  ],
+  aboutMain: { src: "/images/about-main.webp", alt: "A team working together around a shared desk of laptops and notebooks" },
+  aboutDetail: { src: "/images/about-detail.webp", alt: "Camera body and lenses on a dark surface" },
+  teamWork: { src: "/images/team-work.webp", alt: "Pinning a plan to a wall of project notes" },
+  shoot: { src: "/images/shoot.webp", alt: "Video editing timeline on a monitor" },
+  office: { src: "/images/office.webp", alt: "Bright, modern studio space with lounge chairs" },
+};
