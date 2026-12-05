@@ -1,6 +1,6 @@
 import Script from "next/script";
 
-const GA = process.env.NEXT_PUBLIC_GA_ID;
+const GA = process.env.NEXT_PUBLIC_GA_ID || "G-D5QT1BPZ34";
 const GTM = process.env.NEXT_PUBLIC_GTM_ID;
 
 export function Analytics() {

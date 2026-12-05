@@ -10,10 +10,9 @@ export const site = {
   phone: "+91 79733 56219",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "917973356219",
   social: [
-    { label: "Instagram", href: "https://www.instagram.com/" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/" },
-    { label: "Facebook", href: "https://www.facebook.com/" },
-    { label: "YouTube", href: "https://www.youtube.com/" },
+    { label: "Instagram", href: "https://www.instagram.com/truvizon/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/gurpreet-singh-180846383/" },
+    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61575853211379" },
   ],
 };
 
