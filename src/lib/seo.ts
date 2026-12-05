@@ -18,6 +18,7 @@ export const organizationLd = {
   "@id": `${site.url}/#organization`,
   name: site.name,
   url: site.url,
+  logo: `${site.url}/images/logo.png`,
   description: site.description,
   slogan: site.tagline,
   areaServed: "IN",

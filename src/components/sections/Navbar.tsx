@@ -60,8 +60,11 @@ export function Navbar() {
             light ? "px-4 py-4 text-white sm:px-8 sm:py-5" : "mt-1 border border-line bg-white/80 px-4 py-2.5 text-ink shadow-[0_10px_30px_-20px_rgba(80,17,138,0.35)] backdrop-blur-xl sm:pl-7 sm:pr-2.5"
           } ${light ? "on-brand" : ""}`}
         >
-          <Link href="/" className="font-display text-[26px] font-extrabold tracking-[-0.03em]" aria-label="Truvizon home">
-            Truvizon
+          <Link href="/" className="relative block h-9 w-[160px] shrink-0 sm:h-10 sm:w-[178px]" aria-label="Truvizon home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/logo-white.png" alt="Truvizon — Digital Marketing Agency" width={900} height={202} className={`absolute inset-0 h-full w-full object-contain object-left transition-opacity duration-500 ${light ? "opacity-100" : "opacity-0"}`} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/logo.png" alt="" aria-hidden width={900} height={202} className={`absolute inset-0 h-full w-full object-contain object-left transition-opacity duration-500 ${light ? "opacity-0" : "opacity-100"}`} />
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
@@ -175,8 +178,9 @@ export function Navbar() {
             className="hero-gradient on-brand fixed inset-0 z-[60] flex flex-col overflow-y-auto px-6 pb-8 pt-6 text-white"
           >
             <div className="flex items-center justify-between">
-              <Link href="/" className="font-display text-[26px] font-extrabold tracking-[-0.03em]">
-                Truvizon
+              <Link href="/" aria-label="Truvizon home" className="block">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/logo-white.png" alt="Truvizon — Digital Marketing Agency" width={900} height={202} className="h-10 w-auto" />
               </Link>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid size-12 place-items-center rounded-full bg-white/15">
                 <X className="size-5" aria-hidden />
