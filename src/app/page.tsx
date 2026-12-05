@@ -10,10 +10,13 @@ import { TestimonialCarousel } from "@/components/sections/TestimonialCarousel";
 import { TextMarquee } from "@/components/sections/TextMarquee";
 import { BlogSection } from "@/components/sections/BlogSection";
 import { CtaSection } from "@/components/sections/CtaSection";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { websiteLd } from "@/lib/seo";
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={websiteLd} />
       <HeroSection />
       <IntroSection />
       <ServicesBentoGrid />

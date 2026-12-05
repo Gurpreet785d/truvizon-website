@@ -67,3 +67,14 @@ export const organizationLd = {
   telephone: site.phone.replace(/\s/g, ""),
   sameAs: site.social.map((s) => s.href),
 };
+
+/** Site name for Google's search results (shown above the result). */
+export const websiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${site.url}/#website`,
+  name: site.name,
+  alternateName: ["Truvizon Digital Marketing Agency", "truvizon.com"],
+  url: `${site.url}/`,
+  publisher: { "@id": `${site.url}/#organization` },
+};
