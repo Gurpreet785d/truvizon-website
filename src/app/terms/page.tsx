@@ -2,7 +2,7 @@ import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { LegalPage } from "@/components/sections/LegalPage";
 
-export const metadata = pageMeta({ title: "Terms & Conditions", description: "Terms governing the use of the Truvizon website.", path: "/terms" });
+export const metadata = pageMeta({ title: "Terms & Conditions", description: "The terms that govern your use of the Truvizon website, including content, enquiries, intellectual property and liability.", path: "/terms" });
 
 export default function TermsPage() {
   return (

@@ -33,6 +33,7 @@ export function Footer() {
             title="Quick links"
             links={[
               { label: "About Us", href: "/about" },
+              { label: "Agency in Tricity", href: "/digital-marketing-agency-tricity" },
               { label: "Our Work", href: "/work" },
               { label: "Insights", href: "/blog" },
               { label: "Contact", href: "/contact" },

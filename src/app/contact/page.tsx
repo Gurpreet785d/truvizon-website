@@ -4,8 +4,8 @@ import { site, whatsappHref } from "@/lib/site";
 import { ContactForm } from "@/components/sections/ContactForm";
 
 export const metadata = pageMeta({
-  title: "Contact",
-  description: "Tell us what you're building. Book a strategy call with Truvizon, a creative and digital growth agency in Tricity, India.",
+  title: "Contact a Digital Marketing Agency in Zirakpur",
+  description: "Book a strategy call with Truvizon. Visit us at Office 713, Block D, CCC, VIP Road, Zirakpur, call +91 79733 56219 or send an enquiry.",
   path: "/contact",
 });
 

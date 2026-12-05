@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-
-type Crumb = { label: string; href?: string };
+import { breadcrumbLd, type Crumb } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 /** Compact purple hero for inner pages, consistent with the homepage hero. */
-export function PageHero({ eyebrow, title, lead, crumbs, children }: { eyebrow: string; title: ReactNode; lead?: ReactNode; crumbs?: Crumb[]; children?: ReactNode }) {
+export function PageHero({ eyebrow, title, lead, crumbs, path, children }: { eyebrow: string; title: ReactNode; lead?: ReactNode; crumbs?: Crumb[]; path?: string; children?: ReactNode }) {
   return (
     <section className="px-3 pt-3 sm:px-4 sm:pt-4">
       <div className="hero-gradient on-brand relative isolate overflow-hidden rounded-[28px] px-5 pb-20 pt-36 text-white sm:rounded-[40px] sm:pb-24 sm:pt-44">
@@ -13,6 +13,7 @@ export function PageHero({ eyebrow, title, lead, crumbs, children }: { eyebrow: 
         <svg aria-hidden className="absolute right-[12%] top-[30%] -z-10 size-7 text-white/70" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z" /></svg>
         <span aria-hidden className="absolute -bottom-24 right-[10%] -z-10 size-[260px] rounded-full bg-brand-soft/50 blur-3xl" />
         <div className="mx-auto max-w-[1360px] sm:px-6">
+          {crumbs && path && <JsonLd data={breadcrumbLd(crumbs, path)} />}
           {crumbs && (
             <nav aria-label="Breadcrumb" className="mb-6">
               <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/80">

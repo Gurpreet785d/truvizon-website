@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const u = (path: string, priority = 0.7, lastModified: Date = now) => ({ url: `${site.url}${path}`, lastModified, priority });
   return [
     u("/", 1),
+    u("/digital-marketing-agency-tricity", 0.9),
     u("/about", 0.8),
     u("/services", 0.9),
     ...services.map((s) => u(`/services/${s.slug}`, 0.8)),

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   if (!s) return {};
-  return pageMeta({ title: s.title, description: `${s.short} ${s.intro.split(". ")[0]}.`, path: `/services/${s.slug}` });
+  return pageMeta({ title: `${s.title} in Tricity`, description: `${s.short} ${s.intro.split(". ")[0]}.`, path: `/services/${s.slug}` });
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -32,7 +32,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <PageHero eyebrow="Service" crumbs={[{ label: "Services", href: "/services" }, { label: s.title }]} title={s.title} lead={s.short}>
+      <PageHero path={`/services/${s.slug}`} eyebrow="Service" crumbs={[{ label: "Services", href: "/services" }, { label: s.title }]} title={s.title} lead={s.short}>
         <Button href="/contact" variant="light" onClickTrack={`service_${s.slug}_cta`}>Talk to us about this</Button>
       </PageHero>
 

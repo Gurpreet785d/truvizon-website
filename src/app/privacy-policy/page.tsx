@@ -2,7 +2,7 @@ import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { LegalPage } from "@/components/sections/LegalPage";
 
-export const metadata = pageMeta({ title: "Privacy Policy", description: "How Truvizon collects, uses and protects your personal information.", path: "/privacy-policy" });
+export const metadata = pageMeta({ title: "Privacy Policy", description: "How Truvizon collects, uses and protects the personal information you share through our website and enquiry form.", path: "/privacy-policy" });
 
 export default function PrivacyPage() {
   return (

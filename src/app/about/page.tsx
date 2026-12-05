@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { photos } from "@/lib/content";
 
 export const metadata = pageMeta({
-  title: "About Us",
+  title: "About Us — Digital Marketing Agency in Tricity",
   description: "Meet Truvizon, an independent creative and digital growth agency in Tricity bringing strategy, creativity and technology together.",
   path: "/about",
 });
@@ -25,7 +25,7 @@ const values = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero
+      <PageHero path={"/about"}
         eyebrow="About Truvizon"
         crumbs={[{ label: "About Us" }]}
         title={<>Creative minds,<br />invested in your growth.</>}

@@ -26,7 +26,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
   return (
     <>
-      <PageHero eyebrow={p.industry} crumbs={[{ label: "Our Work", href: "/work" }, { label: p.client }]} title={p.title} lead={p.objective} />
+      <PageHero path={`/work/${p.slug}`} eyebrow={p.industry} crumbs={[{ label: "Our Work", href: "/work" }, { label: p.client }]} title={p.title} lead={p.objective} />
       <section className="container-x section-y">
         <dl className="grid gap-8 border-b border-line pb-12 sm:grid-cols-3">
           <div><dt className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">Client</dt><dd className="mt-2 text-lg font-semibold">{p.client}</dd></div>

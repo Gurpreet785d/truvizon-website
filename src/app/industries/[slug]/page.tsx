@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const i = industries.find((x) => x.slug === slug);
   if (!i) return {};
-  return pageMeta({ title: `${i.name} Marketing`, description: `${i.short} ${i.intro.split(". ")[0]}.`, path: `/industries/${i.slug}` });
+  return pageMeta({ title: `${i.name} Marketing Agency`, description: `${i.short} ${i.intro.split(". ")[0]}.`, path: `/industries/${i.slug}` });
 }
 
 export default async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -28,7 +28,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
-      <PageHero eyebrow="Industry" crumbs={[{ label: "Industries", href: "/industries" }, { label: ind.name }]} title={`${ind.name} marketing`} lead={ind.short}>
+      <PageHero path={`/industries/${ind.slug}`} eyebrow="Industry" crumbs={[{ label: "Industries", href: "/industries" }, { label: ind.name }]} title={`${ind.name} marketing`} lead={ind.short}>
         <Button href="/contact" variant="light" onClickTrack={`industry_${ind.slug}_cta`}>Talk to our team</Button>
       </PageHero>
 

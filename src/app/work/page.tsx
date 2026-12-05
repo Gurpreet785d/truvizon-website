@@ -4,15 +4,15 @@ import { PortfolioSection } from "@/components/sections/PortfolioSection";
 import { CtaSection } from "@/components/sections/CtaSection";
 
 export const metadata = pageMeta({
-  title: "Our Work",
-  description: "Selected Truvizon projects across healthcare, hospitality, websites, social media campaigns and creative production.",
+  title: "Our Work & Case Studies",
+  description: "Case studies from Truvizon, a digital marketing agency in Tricity: websites, social media, campaigns and creative production. New projects coming soon.",
   path: "/work",
 });
 
 export default function WorkPage() {
   return (
     <>
-      <PageHero
+      <PageHero path={"/work"}
         eyebrow="Selected work"
         crumbs={[{ label: "Our Work" }]}
         title={<>Work that speaks<br />for itself.</>}

@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = posts.find((x) => x.slug === slug);
   if (!p) return {};
-  return { ...pageMeta({ title: p.title, description: p.excerpt, path: `/blog/${p.slug}` }), openGraph: { type: "article", title: p.title, description: p.excerpt, publishedTime: p.date } };
+  return pageMeta({ title: p.title, description: p.excerpt, path: `/blog/${p.slug}`, type: "article", publishedTime: p.date });
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -28,7 +28,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
   return (
     <>
-      <PageHero eyebrow={post.category} crumbs={[{ label: "Insights", href: "/blog" }, { label: post.category }]} title={post.title}>
+      <PageHero path={`/blog/${post.slug}`} eyebrow={post.category} crumbs={[{ label: "Insights", href: "/blog" }, { label: post.title }]} title={post.title}>
         <p className="text-sm text-white/85"><time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingTime}</p>
       </PageHero>
       <article className="container-x py-16 lg:py-24">

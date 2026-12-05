@@ -5,6 +5,9 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # One canonical host: truvizon.com -> www.truvizon.com
+  RewriteCond %{HTTP_HOST} ^truvizon\.com$ [NC]
+  RewriteRule ^ https://www.truvizon.com%{REQUEST_URI} [L,R=301]
   # Force HTTPS
   RewriteCond %{HTTPS} off
   RewriteCond %{HTTP:X-Forwarded-Proto} !https

@@ -2,7 +2,7 @@ export const site = {
   name: "Truvizon",
   tagline: "Built for brands. Designed for growth.",
   description:
-    "Truvizon is an independent creative and digital growth agency in Tricity, India. We bring strategy, creativity and technology together to help ambitious businesses grow.",
+    "Truvizon is a creative and digital marketing agency in Zirakpur, Tricity. Strategy, content, ads, websites and SEO that help ambitious businesses grow.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.truvizon.com").replace(/\/$/, ""),
   location: "Tricity (Chandigarh · Mohali · Panchkula), India",
   address: "Office 713, Block D, CCC, VIP Road, Zirakpur, Punjab",

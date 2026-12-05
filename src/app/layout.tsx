@@ -18,7 +18,7 @@ const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: 
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Truvizon — Creative & Digital Growth Agency in Tricity, India", template: "%s | Truvizon" },
+  title: { default: "Truvizon — Digital Marketing Agency in Zirakpur & Tricity", template: "%s | Truvizon" },
   description: site.description,
   applicationName: site.name,
   alternates: { canonical: "/" },

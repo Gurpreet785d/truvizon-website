@@ -6,7 +6,7 @@ import { CtaSection } from "@/components/sections/CtaSection";
 import { Button } from "@/components/ui/Button";
 
 export const metadata = pageMeta({
-  title: "Services",
+  title: "Digital Marketing Services in Chandigarh Tricity",
   description: "Social media marketing, performance marketing, website design, SEO, content and video production, and branding — under one roof in Tricity.",
   path: "/services",
 });
@@ -14,7 +14,7 @@ export const metadata = pageMeta({
 export default function ServicesPage() {
   return (
     <>
-      <PageHero
+      <PageHero path={"/services"}
         eyebrow="What we do"
         crumbs={[{ label: "Services" }]}
         title={<>Everything your brand needs.<br />Nothing it doesn&apos;t.</>}

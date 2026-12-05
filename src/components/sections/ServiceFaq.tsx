@@ -4,20 +4,27 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
 
-export function ServiceFaq({ service }: { service: string }) {
-  const faqs = [
+import { faqLd, type Faq } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
+
+export function serviceFaqs(service: string): Faq[] {
+  return [
     { q: `How do you price ${service.toLowerCase()}?`, a: "Every business is different, so we quote after a short discovery call. You'll get a clear scope, timeline and monthly or project fee before anything starts." },
     { q: "How soon can we get started?", a: "Usually within one to two weeks of agreeing the scope. The first few weeks focus on understanding your business and setting up what's needed." },
     { q: "Will we get regular reports?", a: "Yes. You'll get plain-language reports that explain what we did, what happened and what we'll do next, plus a regular call to talk it through." },
     { q: "Do you guarantee results?", a: "No honest agency can guarantee specific results. What we do promise is a clear strategy, careful execution, transparent reporting and continuous improvement." },
   ];
+}
+
+export function ServiceFaq({ service, faqs = serviceFaqs(service ?? ""), title = "Good to know." }: { service?: string; faqs?: Faq[]; title?: string }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section aria-labelledby="faq-title" className="container-x section-y">
+      <JsonLd data={faqLd(faqs)} />
       <div className="flex flex-wrap gap-12">
         <div className="flex-[1_1_360px]">
           <p className="eyebrow" data-reveal>Questions</p>
-          <h2 id="faq-title" className="h-section mt-4" data-split>Good to know.</h2>
+          <h2 id="faq-title" className="h-section mt-4" data-split>{title}</h2>
         </div>
         <div className="min-w-0 flex-[2_1_560px] divide-y divide-line border-y border-line">
           {faqs.map((f, i) => {
