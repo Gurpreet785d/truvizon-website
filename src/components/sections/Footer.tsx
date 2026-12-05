@@ -10,7 +10,10 @@ export function Footer() {
       <div className="container-x">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_0.8fr_1fr]">
           <div>
-            <Link href="/" className="font-display text-[28px] font-extrabold tracking-[-0.03em] text-brand-deep">Truvizon</Link>
+            <Link href="/" aria-label="Truvizon home" className="inline-block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/logo.png" alt="Truvizon — Digital Marketing Agency" width={900} height={202} loading="lazy" className="h-12 w-auto" />
+            </Link>
             <p className="mt-4 max-w-[300px] text-[15px] leading-6 text-ink-soft">
               An independent creative and digital growth agency in Tricity, India. {site.tagline}
             </p>
